@@ -1,0 +1,20 @@
+<svg width="820" height="960" viewBox="0 0 820 960" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="atlas-bg" x1="118" y1="82" x2="702" y2="916" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD39A"/>
+      <stop offset="0.45" stop-color="#C76D4D"/>
+      <stop offset="1" stop-color="#1E1E3E"/>
+    </linearGradient>
+  </defs>
+  <rect width="820" height="960" rx="48" fill="url(#atlas-bg)"/>
+  <rect x="58" y="58" width="704" height="844" rx="36" fill="#0A101C" fill-opacity="0.16" stroke="white" stroke-opacity="0.24"/>
+  <circle cx="410" cy="324" r="162" stroke="#FFF1D3" stroke-width="26" stroke-opacity="0.54"/>
+  <circle cx="410" cy="324" r="88" fill="#0C1017" fill-opacity="0.34" stroke="white" stroke-opacity="0.18" stroke-width="12"/>
+  <path d="M188 570C262 514 328 482 410 482C492 482 556 514 632 570" stroke="#FFD39A" stroke-width="16" stroke-linecap="round"/>
+  <path d="M170 652C250 600 328 572 410 572C492 572 566 602 650 652" stroke="white" stroke-opacity="0.24" stroke-width="20" stroke-linecap="round"/>
+  <rect x="168" y="176" width="120" height="120" rx="24" fill="white" fill-opacity="0.12"/>
+  <rect x="532" y="176" width="120" height="120" rx="24" fill="white" fill-opacity="0.12"/>
+  <rect x="110" y="754" width="600" height="110" rx="28" fill="#07101D" fill-opacity="0.34"/>
+  <text x="128" y="812" fill="#FFF6E7" font-family="Space Grotesk, Arial, sans-serif" font-size="58" font-weight="700">Atlas Bass</text>
+  <text x="130" y="854" fill="#FFE0B6" font-family="Space Grotesk, Arial, sans-serif" font-size="21" letter-spacing="5">LOW-END HOOK ENGINE</text>
+</svg>

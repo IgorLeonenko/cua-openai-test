@@ -1,0 +1,36 @@
+<%= turbo_frame_tag "newsletter_signup" do %>
+  <section id="newsletter_signup" class="newsletter-shell rounded-[34px] p-7 text-white sm:p-8">
+    <% if subscribed %>
+      <span class="eyebrow">You're in</span>
+      <h3 class="section-title mt-5 text-[2.7rem] text-white sm:text-[3.3rem]">Inbox reserved for the next fictional drop.</h3>
+      <p class="mt-4 text-base leading-7 text-white/72">
+        <strong><%= email %></strong> is now on the dummy newsletter list. Wiring real persistence can be the next pass once the storefront shell feels right.
+      </p>
+      <div class="mt-8 rounded-[24px] bg-white/8 px-5 py-5">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-white/55">Next iteration</p>
+        <p class="mt-2 text-lg font-bold text-white">Connect a real model, add product pages, and plug in generated imagery.</p>
+      </div>
+    <% else %>
+      <span class="eyebrow">Newsletter</span>
+      <h3 class="section-title mt-5 text-[2.7rem] text-white sm:text-[3.3rem]">Get the next polished dummy drop first.</h3>
+      <p class="mt-4 text-base leading-7 text-white/72">
+        This form is here to prove the Turbo flow. It swaps in-place after submit and keeps the interaction server-rendered.
+      </p>
+
+      <%= form_with url: newsletter_path, method: :post, class: "mt-8 space-y-4" do %>
+        <div class="rounded-[24px] bg-white/8 p-2">
+          <%= email_field_tag :email, email, placeholder: "producer@signalfoundry.test", class: "w-full rounded-[18px] border-0 bg-white px-4 py-4 text-[var(--ink)] placeholder:text-[var(--ink-soft)] focus:ring-0" %>
+        </div>
+
+        <% if error.present? %>
+          <p class="text-sm font-medium text-[var(--accent-rose)]"><%= error %></p>
+        <% end %>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <%= submit_tag "Join the list", class: "cta-primary cursor-pointer border-0" %>
+          <p class="text-sm text-white/60">No persistence yet. This is purely a UX slice.</p>
+        </div>
+      <% end %>
+    <% end %>
+  </section>
+<% end %>

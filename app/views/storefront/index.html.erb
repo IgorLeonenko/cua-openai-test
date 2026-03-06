@@ -1,0 +1,379 @@
+<% content_for :title, "Signal Foundry | Modern Plugin Marketplace" %>
+
+<div
+  class="site-shell"
+  data-controller="storefront"
+  data-storefront-default-filter-value="all"
+  data-storefront-cart-count-value="0"
+>
+  <div class="page-wrap py-4 sm:py-6 lg:py-8">
+    <section class="top-banner rounded-[24px] px-5 py-4 text-sm text-white sm:px-6">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p class="font-medium tracking-[0.08em] text-white/80 uppercase">First build / dummy catalog only</p>
+        <p class="max-w-3xl text-white/72">
+          Rails 8, Turbo, and Stimulus underneath. Product data is fake on purpose while the storefront language and interaction model are being shaped.
+        </p>
+      </div>
+    </section>
+
+    <header class="mt-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex items-start gap-4">
+        <div class="glass-panel flex h-14 w-14 items-center justify-center rounded-[20px] text-xl font-bold text-[var(--ink)]">
+          SF
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.32em] text-[var(--ink-soft)]">Signal Foundry</p>
+          <p class="mt-1 max-w-md text-sm text-[var(--ink-soft)]">
+            A more editorial clone of the plugin marketplace pattern: fewer walls of text, stronger imagery, and better mobile cadence.
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap gap-2">
+        <% @nav_sections.each do |section| %>
+          <a href="#catalog" class="nav-pill"><%= section %></a>
+        <% end %>
+      </nav>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <label class="glass-panel flex min-w-[260px] items-center gap-3 rounded-full px-4 py-3 text-sm text-[var(--ink-soft)]">
+          <span class="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-[var(--ink)]">Find</span>
+          <input
+            type="text"
+            placeholder="Search dummy plugins, brands, or moods"
+            autocomplete="off"
+            class="w-full border-0 bg-transparent p-0 text-[var(--ink)] placeholder:text-[var(--ink-soft)] focus:ring-0"
+            data-storefront-target="searchInput"
+            data-action="input->storefront#search"
+          >
+        </label>
+        <div class="glass-panel flex items-center gap-3 rounded-full px-4 py-3">
+          <span class="text-xs font-bold uppercase tracking-[0.24em] text-[var(--ink-soft)]">Basket</span>
+          <span class="inline-flex min-w-8 items-center justify-center rounded-full bg-[var(--ink)] px-2 py-1 text-sm font-bold text-white" data-storefront-target="cartCount" aria-live="polite">0</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="mt-8 grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
+      <div class="hero-panel rounded-[36px] p-7 text-white sm:p-10 lg:p-12">
+        <span class="eyebrow">
+          Modernized UI/UX
+          <span class="h-2.5 w-2.5 rounded-full bg-[var(--accent-lime)]"></span>
+        </span>
+
+        <h1 class="display-copy text-balance mt-6 text-[3.3rem] sm:text-[4.4rem] lg:text-[5.4rem]">
+          Browse plugins like a record shop, not a spreadsheet.
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-base leading-7 text-white/74 sm:text-lg">
+          This first pass borrows the deal-led information architecture from Plugin Boutique, then tightens the hierarchy with larger cards,
+          cleaner product stories, and interactions that feel current on both desktop and mobile.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#catalog" class="cta-primary">Explore Dummy Catalog</a>
+          <a href="#showcase" class="cta-secondary">Open Curated Stack</a>
+        </div>
+
+        <div class="mt-10 grid gap-3 sm:grid-cols-3">
+          <% @hero_metrics.each do |metric| %>
+            <div class="rounded-[24px] border border-white/10 bg-white/6 px-4 py-5">
+              <p class="text-2xl font-bold tracking-tight text-white sm:text-3xl"><%= metric[:value] %></p>
+              <p class="mt-2 text-sm leading-6 text-white/65"><%= metric[:label] %></p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="glass-panel relative overflow-hidden rounded-[36px] p-6 sm:p-8">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(69,198,255,0.20),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(255,122,69,0.20),transparent_32%)]"></div>
+
+        <div class="relative flex h-full flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.28em] text-[var(--ink-soft)]">Today's spotlight</p>
+              <h2 class="section-title mt-2 text-4xl text-[var(--ink)]">Aurora Keys</h2>
+            </div>
+            <div class="rounded-full bg-[var(--ink)] px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white">
+              Fictional release
+            </div>
+          </div>
+
+          <div class="grid flex-1 gap-4 lg:grid-cols-[0.64fr_0.36fr]">
+            <div class="product-card rounded-[32px] p-4">
+              <div class="rounded-[26px] bg-[linear-gradient(180deg,rgba(10,18,32,0.04),rgba(10,18,32,0.0))] p-2">
+                <%= image_tag "products/aurora-keys.svg", alt: "Aurora Keys box art", class: "w-full rounded-[22px]" %>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <div class="info-tile rounded-[24px] p-5">
+                <p class="text-xs font-bold uppercase tracking-[0.24em] text-[var(--ink-soft)]">Why it matters</p>
+                <p class="mt-3 text-sm leading-6 text-[var(--ink-soft)]">
+                  Hero cards are bigger, summaries are shorter, and the action hierarchy is clearer than the reference.
+                </p>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                <% @categories[1..3].each do |category| %>
+                  <div class="info-tile rounded-[24px] p-5">
+                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-[var(--ink-soft)]"><%= category[:name] %></p>
+                    <p class="mt-2 text-sm leading-6 text-[var(--ink)]"><%= category[:blurb] %></p>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div class="rounded-[22px] bg-[var(--ink)] px-4 py-4 text-white">
+              <p class="text-xs font-bold uppercase tracking-[0.22em] text-white/60">Deal rhythm</p>
+              <p class="mt-2 text-lg font-bold">48h feature windows</p>
+            </div>
+            <div class="rounded-[22px] bg-white px-4 py-4 text-[var(--ink)]">
+              <p class="text-xs font-bold uppercase tracking-[0.22em] text-[var(--ink-soft)]">Catalog language</p>
+              <p class="mt-2 text-lg font-bold">Outcome-first merchandising</p>
+            </div>
+            <div class="rounded-[22px] bg-[rgba(205,240,106,0.26)] px-4 py-4 text-[var(--ink)]">
+              <p class="text-xs font-bold uppercase tracking-[0.22em] text-[var(--ink-soft)]">Build note</p>
+              <p class="mt-2 text-lg font-bold">No database records yet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-6 grid gap-4 lg:grid-cols-3">
+      <% @deal_strip.each_with_index do |deal, index| %>
+        <% deal_colors = [%w[#ff7a45 #ffb56a], %w[#45c6ff #88e9ff], %w[#cdf06a #ff8fc3]][index] %>
+        <article class="deal-card rounded-[30px] px-6 py-6" style="<%= "--deal-a: #{deal_colors[0]}; --deal-b: #{deal_colors[1]};" %>">
+          <div class="relative z-10">
+            <p class="text-xs font-bold uppercase tracking-[0.26em] text-[var(--ink-soft)]"><%= deal[:kicker] %></p>
+            <h3 class="mt-3 text-2xl font-bold tracking-tight text-[var(--ink)]"><%= deal[:title] %></h3>
+            <p class="mt-3 max-w-md text-sm leading-6 text-[var(--ink-soft)]"><%= deal[:summary] %></p>
+            <p class="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-[var(--ink)]"><%= deal[:accent] %></p>
+          </div>
+        </article>
+      <% end %>
+    </section>
+
+    <section id="showcase" class="mt-20">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <span class="eyebrow eyebrow-dark">Turbo-curated module</span>
+          <h2 class="section-title mt-5 text-balance text-[3rem] text-[var(--ink)] sm:text-[4rem]">
+            Featured stacks swap in place without turning the homepage into a front-end SPA.
+          </h2>
+          <p class="mt-4 max-w-2xl text-base leading-7 text-[var(--ink-soft)]">
+            Turbo frame swaps are carrying the editorial pane here. The page stays server-rendered, but the interaction feels more alive than a hard refresh.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <% @showcases.each do |showcase| %>
+            <%= link_to showcase.title,
+              showcase_path(showcase.slug),
+              class: ["showcase-tab", ("is-active" if showcase.slug == @featured_showcase.slug)],
+              data: {
+                turbo_frame: "showcase_panel",
+                storefront_target: "showcaseButton",
+                showcase_slug: showcase.slug,
+                action: "click->storefront#activateShowcase"
+              } %>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <%= render "showcase_frame", showcase: @featured_showcase, products: @showcase_products %>
+      </div>
+    </section>
+
+    <section id="catalog" class="mt-20 grid gap-8 lg:grid-cols-[0.34fr_0.66fr] lg:items-start">
+      <div class="glass-panel sticky top-6 rounded-[32px] p-6 sm:p-7">
+        <span class="eyebrow eyebrow-dark">Stimulus browsing</span>
+        <h2 class="section-title mt-5 text-[2.6rem] text-[var(--ink)] sm:text-[3.3rem]">Dummy catalog with tactile filtering.</h2>
+        <p class="mt-4 text-base leading-7 text-[var(--ink-soft)]">
+          The first release keeps inventory fake and interaction real. Search across plugin names, brands, and formats; then build a temporary basket without leaving the page.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-2">
+          <% @categories.each do |category| %>
+            <button
+              type="button"
+              class="filter-chip <%= "is-active" if category[:key] == "all" %>"
+              data-storefront-target="filterButton"
+              data-filter="<%= category[:key] %>"
+              data-action="click->storefront#filter"
+              aria-pressed="<%= category[:key] == "all" %>"
+            >
+              <%= category[:name] %>
+            </button>
+          <% end %>
+        </div>
+
+        <div class="mt-8 rounded-[24px] bg-[var(--ink)] px-5 py-5 text-white">
+          <p class="text-xs font-bold uppercase tracking-[0.24em] text-white/60">Visible items</p>
+          <p class="mt-2 text-5xl font-bold tracking-tight" data-storefront-target="visibleCount"><%= @products.count %></p>
+          <p class="mt-2 text-sm leading-6 text-white/72">Count updates instantly as filters change.</p>
+        </div>
+
+        <div class="mt-4 rounded-[24px] bg-white/72 px-5 py-5">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-[var(--ink-soft)]">Search state</p>
+          <p class="mt-2 text-sm leading-6 text-[var(--ink)]" data-storefront-target="resultsSummary">
+            Showing all <%= @products.count %> dummy plugins.
+          </p>
+        </div>
+
+        <section class="basket-shell mt-8 rounded-[28px] p-5">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.24em] text-[var(--ink-soft)]">Basket</p>
+              <p class="mt-2 text-sm leading-6 text-[var(--ink)]" data-storefront-target="basketSummary">
+                No plugins selected yet.
+              </p>
+            </div>
+            <span class="basket-count" data-storefront-target="cartCount" aria-live="polite">0</span>
+          </div>
+
+          <div class="basket-empty mt-5" data-storefront-target="basketEmpty">
+            Search the shelves, add a few plugins, then adjust quantities here.
+          </div>
+
+          <div class="mt-5 space-y-3" data-storefront-target="basketItems" hidden></div>
+
+          <div class="mt-5 flex items-center justify-between border-t border-[rgba(10,18,32,0.08)] pt-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.22em] text-[var(--ink-soft)]">Subtotal</p>
+              <p class="mt-1 text-sm text-[var(--ink-soft)]">Dummy pricing, live basket math.</p>
+            </div>
+            <p class="text-2xl font-bold tracking-tight text-[var(--ink)]" data-storefront-target="basketSubtotal">$0.00</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <% @products.each do |product| %>
+          <article
+            class="product-card flex h-full flex-col p-4"
+            data-storefront-target="product"
+            data-category="<%= product.category %>"
+            data-search="<%= [product.name, product.brand, product.category, product.tagline, product.description, product.formats, product.badge, product.palette].join(" ").downcase %>"
+          >
+            <div class="relative z-10 overflow-hidden rounded-[24px] bg-[rgba(10,18,32,0.04)] p-2">
+              <%= image_tag product.image, alt: "#{product.name} artwork", class: "w-full rounded-[20px]" %>
+              <span class="absolute left-5 top-5 rounded-full bg-white/92 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.2em] text-[var(--ink)]">
+                <%= product.badge %>
+              </span>
+            </div>
+
+            <div class="relative z-10 flex flex-1 flex-col px-2 pb-2 pt-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-[var(--ink-soft)]"><%= product.brand %></p>
+                  <h3 class="mt-2 text-2xl font-bold tracking-tight text-[var(--ink)]"><%= product.name %></h3>
+                </div>
+                <span class="rounded-full bg-[rgba(10,18,32,0.06)] px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[var(--ink-soft)]">
+                  <%= product.palette %>
+                </span>
+              </div>
+
+              <p class="mt-3 text-sm leading-6 text-[var(--ink-soft)]"><%= product.tagline %></p>
+              <p class="mt-4 text-sm leading-6 text-[var(--ink)]"><%= product.description %></p>
+
+              <div class="mt-5 flex items-end justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-3">
+                    <p class="text-2xl font-bold tracking-tight text-[var(--ink)]"><%= number_to_currency(product.price) %></p>
+                    <p class="text-sm text-[var(--ink-soft)] line-through"><%= number_to_currency(product.original_price) %></p>
+                  </div>
+                  <p class="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-[var(--ink-soft)]"><%= product.formats %></p>
+                </div>
+
+                <button
+                  type="button"
+                  class="cta-primary px-4 py-3 text-[0.7rem]"
+                  data-default-label="Add to basket"
+                  data-action="click->storefront#addToCart"
+                  data-product-slug="<%= product.slug %>"
+                  data-product-name="<%= product.name %>"
+                  data-product-brand="<%= product.brand %>"
+                  data-product-price-cents="<%= (product.price * 100).to_i %>"
+                >
+                  Add to basket
+                </button>
+              </div>
+            </div>
+          </article>
+        <% end %>
+
+        <div class="hidden md:col-span-2 xl:col-span-3" data-storefront-target="noResults">
+          <div class="info-tile rounded-[30px] px-6 py-8 sm:px-8">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-[var(--ink-soft)]">No matches</p>
+            <h3 class="mt-3 text-3xl font-bold tracking-tight text-[var(--ink)]">Nothing fits that search yet.</h3>
+            <p class="mt-3 max-w-2xl text-sm leading-6 text-[var(--ink-soft)]">
+              Try a different product name, brand, or category. Search checks the current dummy catalog only.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-20 glass-panel rounded-[34px] p-6 sm:p-8 lg:p-10">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+          <span class="eyebrow eyebrow-dark">Brand strip</span>
+          <h2 class="section-title mt-5 text-[2.7rem] text-[var(--ink)] sm:text-[3.4rem]">Dummy brands, clearer trust layer.</h2>
+          <p class="mt-4 text-base leading-7 text-[var(--ink-soft)]">
+            The reference leans on breadth. This version gives brands more room to breathe and uses a second row for trust cues instead of stacking yet more cards.
+          </p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-[22px] bg-white px-5 py-4">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-[var(--ink-soft)]">Downloads</p>
+            <p class="mt-2 text-lg font-bold text-[var(--ink)]">Instant access</p>
+          </div>
+          <div class="rounded-[22px] bg-white px-5 py-4">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-[var(--ink-soft)]">Licensing</p>
+            <p class="mt-2 text-lg font-bold text-[var(--ink)]">Simple seat language</p>
+          </div>
+          <div class="rounded-[22px] bg-white px-5 py-4">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-[var(--ink-soft)]">Support</p>
+            <p class="mt-2 text-lg font-bold text-[var(--ink)]">Editorial recommendations</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <% @brands.each do |brand| %>
+          <span class="brand-pill"><%= brand %></span>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="mt-20 grid gap-6 lg:grid-cols-[0.62fr_0.38fr]">
+      <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <% @journal_entries.each do |entry| %>
+          <article class="journal-card rounded-[30px] p-6" style="background-image: <%= entry.accent %>;">
+            <p class="text-xs font-bold uppercase tracking-[0.26em] text-[var(--ink-soft)]"><%= entry.eyebrow %></p>
+            <h3 class="mt-4 text-2xl font-bold tracking-tight text-[var(--ink)]"><%= entry.title %></h3>
+            <p class="mt-4 text-sm leading-6 text-[var(--ink-soft)]"><%= entry.summary %></p>
+          </article>
+        <% end %>
+      </div>
+
+      <div>
+        <%= render "newsletter_frame", subscribed: false, email: nil, error: nil %>
+      </div>
+    </section>
+
+    <footer class="mt-20 flex flex-col gap-5 border-t border-white/60 pt-8 text-sm text-[var(--ink-soft)] lg:flex-row lg:items-center lg:justify-between">
+      <p>Signal Foundry is a concept storefront for this Rails build. Catalog data, pricing, and brands are intentionally fake.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#showcase" class="font-medium text-[var(--ink)]">Curated stacks</a>
+        <a href="#catalog" class="font-medium text-[var(--ink)]">Catalog</a>
+        <a href="#newsletter_signup" class="font-medium text-[var(--ink)]">Newsletter</a>
+      </div>
+    </footer>
+  </div>
+</div>

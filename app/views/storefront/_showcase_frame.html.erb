@@ -1,0 +1,65 @@
+<%= turbo_frame_tag "showcase_panel" do %>
+  <section class="glass-panel rounded-[34px] p-6 sm:p-8 lg:p-10">
+    <div class="grid gap-6 xl:grid-cols-[0.42fr_0.58fr] xl:items-start">
+      <div class="rounded-[30px] bg-[var(--ink)] p-6 text-white sm:p-7">
+        <p class="text-xs font-bold uppercase tracking-[0.24em] text-white/60"><%= showcase.eyebrow %></p>
+        <h3 class="section-title mt-4 text-[2.6rem] text-white sm:text-[3.2rem]"><%= showcase.title %></h3>
+        <p class="mt-4 text-base leading-7 text-white/72"><%= showcase.summary %></p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <div class="rounded-[22px] bg-white/8 px-4 py-4">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/55">Highlight</p>
+            <p class="mt-2 text-lg font-bold text-white"><%= showcase.callout %></p>
+          </div>
+          <div class="rounded-[22px] bg-white px-4 py-4 text-[var(--ink)]">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--ink-soft)]"><%= showcase.chip %></p>
+            <p class="mt-2 text-lg font-bold"><%= showcase.metric %></p>
+            <p class="mt-1 text-sm text-[var(--ink-soft)]"><%= showcase.metric_label %></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <% products.each do |product| %>
+          <article class="product-card flex flex-col p-4">
+            <div class="overflow-hidden rounded-[24px] bg-[rgba(10,18,32,0.04)] p-2">
+              <%= image_tag product.image, alt: "#{product.name} artwork", class: "w-full rounded-[20px]" %>
+            </div>
+            <div class="flex flex-1 flex-col px-2 pb-2 pt-4">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-[0.22em] text-[var(--ink-soft)]"><%= product.brand %></p>
+                  <h4 class="mt-2 text-xl font-bold tracking-tight text-[var(--ink)]"><%= product.name %></h4>
+                </div>
+                <span class="rounded-full bg-[rgba(10,18,32,0.06)] px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[var(--ink-soft)]">
+                  <%= product.badge %>
+                </span>
+              </div>
+
+              <p class="mt-3 text-sm leading-6 text-[var(--ink-soft)]"><%= product.tagline %></p>
+
+              <div class="mt-5 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xl font-bold tracking-tight text-[var(--ink)]"><%= number_to_currency(product.price) %></p>
+                  <p class="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-[var(--ink-soft)]"><%= product.formats %></p>
+                </div>
+                <button
+                  type="button"
+                  class="cta-primary px-4 py-3 text-[0.7rem]"
+                  data-default-label="Add to basket"
+                  data-action="click->storefront#addToCart"
+                  data-product-slug="<%= product.slug %>"
+                  data-product-name="<%= product.name %>"
+                  data-product-brand="<%= product.brand %>"
+                  data-product-price-cents="<%= (product.price * 100).to_i %>"
+                >
+                  Add to basket
+                </button>
+              </div>
+            </div>
+          </article>
+        <% end %>
+      </div>
+    </div>
+  </section>
+<% end %>
